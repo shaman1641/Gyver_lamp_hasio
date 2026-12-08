@@ -43,8 +43,8 @@ class GyverLampDevice(LightEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
-    _attr_supported_color_modes = {ColorMode.BRIGHTNESS, ColorMode.HS, ColorMode.COLOR_TEMP}
-    _attr_color_mode = ColorMode.BRIGHTNESS
+    _attr_supported_color_modes = {ColorMode.HS, ColorMode.COLOR_TEMP}
+    _attr_color_mode = ColorMode.HS
     _attr_supported_features = LightEntityFeature.EFFECT
     _attr_effect_list = EFFECT_LIST
     _attr_brightness = 255
