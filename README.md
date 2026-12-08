@@ -1,8 +1,9 @@
 # Gyver Lamp MQTT Integration for Home Assistant
 
-[![GitHub Release][releases-shield]][releases]
-[![License][license-shield]](LICENSE)
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://github.com/hacs/integration)
+![Gyver Lamp](https://img.shields.io/badge/Home_Assistant-Custom_Integration-blue?logo=homeassistant)
+![License](https://img.shields.io/badge/License-Apache_2.0-green)
+![Version](https://img.shields.io/badge/Version-1.2.0-orange)
+
 
 ## Описание
 
