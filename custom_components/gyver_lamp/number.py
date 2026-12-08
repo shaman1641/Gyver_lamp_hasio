@@ -44,14 +44,14 @@ async def async_setup_entry(
 
 
 class GyverLampSpeed(NumberEntity):
-    """Speed control for Gyver Lamp (1-255)."""
+    """Speed control for Gyver Lamp (1-255), инвертировано в UI."""
 
     _attr_has_entity_name = True
     _attr_name = "Скорость"
     _attr_native_min_value = 1
     _attr_native_max_value = 255
     _attr_native_step = 1
-    _attr_native_value = 4
+    _attr_native_value = 252  # 256 - 4 = 252 (инвертированное начальное значение)
     _attr_mode = NumberMode.SLIDER
     _attr_should_poll = False
 
@@ -91,19 +91,21 @@ class GyverLampSpeed(NumberEntity):
 
         try:
             speed = int(parts[3])
-            self._attr_native_value = speed
+            # ИНВЕРСИЯ: отображаем обратное значение
+            self._attr_native_value = 256 - speed
             self.async_write_ha_state()
         except (IndexError, ValueError) as err:
             _LOGGER.warning("Failed to parse speed: %s", err)
 
     async def async_set_native_value(self, value: float) -> None:
         """Set the speed value."""
-        speed = int(value)
+        # ИНВЕРСИЯ: инвертируем перед отправкой
+        speed = int(256 - value)
         speed = max(1, min(255, speed))
         await mqtt.async_publish(
             self.hass, self._command_topic, f"SPD{speed}"
         )
-        self._attr_native_value = speed
+        self._attr_native_value = int(value)
         self.async_write_ha_state()
 
     @property
@@ -116,8 +118,6 @@ class GyverLampSpeed(NumberEntity):
             manufacturer="AlexGyver",
             model="LED Matrix Lamp",
         )
-
-
 class GyverLampScale(NumberEntity):
     """Scale control for Gyver Lamp (1-100)."""
 
