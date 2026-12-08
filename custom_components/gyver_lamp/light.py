@@ -1,4 +1,4 @@
-"""Light platform for Gyver Lamp MQTT with 3 sliders: brightness, color/scale, speed."""
+"""Light platform for Gyver Lamp MQTT."""
 import logging
 from typing import Any, Tuple
 
@@ -21,6 +21,10 @@ from .const import DOMAIN, EFFECT_LIST
 
 _LOGGER = logging.getLogger(__name__)
 
+# Индексы эффектов
+EFFECT_COLOR = 16  # "Цвет" - режим RGB
+EFFECT_WHITE = 25  # "Белый свет" - режим тёплый-холодный
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -39,11 +43,13 @@ async def async_setup_entry(
 
 
 class GyverLampDevice(LightEntity):
-    """Representation of Gyver Lamp with 3 sliders."""
+    """Representation of Gyver Lamp."""
 
     _attr_has_entity_name = True
     _attr_name = None
+    # Правильный набор: HS и COLOR_TEMP можно комбинировать
     _attr_supported_color_modes = {ColorMode.HS, ColorMode.COLOR_TEMP}
+    # Начальный режим - HS (цвет)
     _attr_color_mode = ColorMode.HS
     _attr_supported_features = LightEntityFeature.EFFECT
     _attr_effect_list = EFFECT_LIST
@@ -103,17 +109,15 @@ class GyverLampDevice(LightEntity):
             self._scale_value = scale
             self._speed_value = speed
 
-            # Скорость → цветовая температура (2000K-6500K)
-            self._attr_color_temp_kelvin = int((speed - 1) / 254 * 4500 + 2000)
-
             # Цвет/Масштаб → оттенок (0-360°)
-            # Для всех эффектов используем один параметр: масштаб 1-100 → оттенок 0-360°
             hue = (scale - 1) / 99 * 360
-            self._attr_hs_color = (hue, 100.0)  # Насыщенность фиксирована 100%
+            self._attr_hs_color = (hue, 100.0)
 
-            # Режим цвета: всегда включаем оба режима для отображения двух слайдеров
-            # (ограничение HA: можно указать несколько режимов, но активен будет один)
-            # Мы динамически переключаем в методе _determine_color_mode()
+            # Скорость → цветовая температура (2000K-6500K)
+            # ИНВЕРСИЯ: 2000K (тёплый) = макс. скорость, 6500K (холодный) = мин. скорость
+            self._attr_color_temp_kelvin = int((255 - speed) / 254 * 4500 + 2000)
+
+            # Переключаем color_mode в зависимости от эффекта
             self._determine_color_mode(effect_idx)
 
             self._attr_effect = EFFECT_LIST[effect_idx] if effect_idx < len(EFFECT_LIST) else None
@@ -126,15 +130,15 @@ class GyverLampDevice(LightEntity):
 
     def _determine_color_mode(self, effect_idx: int) -> None:
         """Determine active color mode based on effect."""
-        # Для эффектов #1 (Огонь) и #16 (Цвет) активируем режим цвета
-        if effect_idx in (1, 16):
+        # Эффект "Цвет" (#16) - режим RGB, показываем цветовой круг
+        if effect_idx == EFFECT_COLOR:
             self._attr_color_mode = ColorMode.HS
-        # Для всех остальных — режим цветовой температуры (скорость)
-        # Но мы хотим видеть ОБА слайдера! Поэтому хак:
-        # Указываем оба режима в supported_color_modes, а активный переключаем динамически
-        else:
-            # Приоритет: скорость важнее для большинства эффектов
+        # Эффект "Белый свет" (#25) - режим тёплый-холодный
+        elif effect_idx == EFFECT_WHITE:
             self._attr_color_mode = ColorMode.COLOR_TEMP
+        # Остальные эффекты (анимации) - показываем цветовой круг для выбора цвета/полос
+        else:
+            self._attr_color_mode = ColorMode.HS
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the lamp on."""
@@ -149,7 +153,7 @@ class GyverLampDevice(LightEntity):
                 self._attr_effect = effect_name
                 self._determine_color_mode(effect_idx)
 
-        # Установка цвета/масштаба через оттенок (для ВСЕХ эффектов)
+        # Установка цвета/масштаба через оттенок
         if ATTR_HS_COLOR in kwargs:
             hue, saturation = kwargs[ATTR_HS_COLOR]
             # Оттенок 0-360° → масштаб 1-100
@@ -161,11 +165,11 @@ class GyverLampDevice(LightEntity):
             self._scale_value = scale
             self._attr_hs_color = (hue, saturation)
 
-        # Установка скорости через цветовую температуру (для ВСЕХ эффектов)
+        # Установка скорости через цветовую температуру
         if ATTR_COLOR_TEMP_KELVIN in kwargs:
             temp = kwargs[ATTR_COLOR_TEMP_KELVIN]
-            # Цветовая температура 2000-6500K → скорость 1-255
-            speed = int((temp - 2000) / 4500 * 254) + 1
+            # ИНВЕРСИЯ: 2000K (тёплый) = макс. скорость, 6500K (холодный) = мин. скорость
+            speed = int((6500 - temp) / 4500 * 254) + 1
             speed = max(1, min(255, speed))
             await mqtt.async_publish(
                 self.hass, self._command_topic, f"SPD{speed}"

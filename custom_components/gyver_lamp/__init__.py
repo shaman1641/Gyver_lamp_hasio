@@ -6,7 +6,7 @@ from homeassistant.const import Platform
 
 from .const import DOMAIN
 
-PLATFORMS = [Platform.LIGHT, Platform.SELECT]
+PLATFORMS = [Platform.LIGHT, Platform.SELECT, Platform.NUMBER]
 _LOGGER = logging.getLogger(__name__)
 
 
