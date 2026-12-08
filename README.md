@@ -63,6 +63,37 @@
   - Матрица, Светлячки, Светлячки шлейф
   - Пейнтбол, Кубик, Безумие 3D
 
+## 🎨 Готовые карточки для Lovelace
+
+В папке `dashboards/` лежат готовые YAML-шаблоны карточек. Выберите подходящий и скопируйте содержимое в свой dashboard:
+
+1. Откройте Dashboard → ⋮ → Редактировать dashboard → ⋮ → Raw configuration editor
+2. Вставьте содержимое нужного файла в нужное место
+3. Сохраните
+
+### Варианты карточек
+
+| Файл | Описание | Зависимости |
+|------|----------|-------------|
+| `gyver_lamp_simple.yaml` | Простая карточка на встроенных компонентах | нет |
+| `gyver_lamp_mushroom.yaml` | Красивая карточка с Mushroom Cards | [Mushroom](https://github.com/piitaya/lovelace-mushroom) |
+| `gyver_lamp_slider_row.yaml` | Компактный вид с ползунками | [slider-entity-row](https://github.com/thomasloven/lovelace-slider-entity-row) |
+
+> **Совет:** если у вас ещё не установлены Mushroom Cards — начните с `simple.yaml`, они выглядят хорошо и без кастомных компонентов.## 🎨 Готовые карточки для Lovelace
+
+В папке `dashboards/` лежат готовые YAML-шаблоны карточек. Выберите подходящий и скопируйте содержимое в свой dashboard:
+
+1. Откройте Dashboard → ⋮ → Редактировать dashboard → ⋮ → Raw configuration editor
+2. Вставьте содержимое нужного файла в нужное место
+3. Сохраните
+
+### Варианты карточек
+
+| Файл | Описание | Зависимости |
+|------|----------|-------------|
+| `gyver_lamp_simple.yaml` | Простая карточка на встроенных компонентах | нет |
+| `gyver_lamp_mushroom.yaml` | Красивая карточка с Mushroom Cards | [Mushroom](https://github.com/piitaya/lovelace-mushroom) |
+| `gyver_lamp_slider_row.yaml` | Компактный вид с ползунками | [slider-entity-row](https://github.com/thomasloven/lovelace-slider-entity-row) |
 
 
 

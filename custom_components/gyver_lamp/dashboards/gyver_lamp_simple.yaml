@@ -1,0 +1,17 @@
+# Простая карточка на встроенных компонентах HA
+# Ничего дополнительно устанавливать не нужно
+type: entities
+title: 🌙 Ночник
+show_header_toggle: false
+entities:
+  - entity: light.gyver_lamp
+    name: Лампа
+  - type: divider
+  - entity: number.gyver_lamp_speed
+    name: ⚡ Скорость
+  - entity: number.gyver_lamp_scale
+    name: 📏 Масштаб
+  - type: divider
+  - entity: light.gyver_lamp
+    name: Эффект
+    secondary_info: last-changed

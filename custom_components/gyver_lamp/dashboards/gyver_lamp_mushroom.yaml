@@ -1,0 +1,80 @@
+# Требует: HACS → Mushroom Cards (https://github.com/piitaya/lovelace-mushroom)
+type: vertical-stack
+cards:
+  - type: custom:mushroom-light-card
+    entity: light.gyver_lamp
+    name: Ночник
+    icon: mdi:led-strip-variant
+    show_brightness_control: true
+    show_color_temp_control: true
+    show_color_control: true
+    collapsible_controls: true
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+
+  - type: custom:mushroom-number-card
+    entity: number.gyver_lamp_speed
+    name: Скорость анимации
+    icon: mdi:speedometer
+    icon_color: orange
+    display_mode: sliders
+    min: 1
+    max: 255
+
+  - type: custom:mushroom-number-card
+    entity: number.gyver_lamp_scale
+    name: Масштаб / Цвет
+    icon: mdi:tune-vertical
+    icon_color: purple
+    display_mode: sliders
+    min: 1
+    max: 100
+
+  - type: custom:mushroom-chips-card
+    chips:
+      - type: entity
+        entity: light.gyver_lamp
+        icon: mdi:fire
+        content_info: none
+        tap_action:
+          action: call-service
+          service: light.turn_on
+          target:
+            entity_id: light.gyver_lamp
+          data:
+            effect: Огонь
+      - type: entity
+        entity: light.gyver_lamp
+        icon: mdi:weather-snowy
+        content_info: none
+        tap_action:
+          action: call-service
+          service: light.turn_on
+          target:
+            entity_id: light.gyver_lamp
+          data:
+            effect: Снегопад
+      - type: entity
+        entity: light.gyver_lamp
+        icon: mdi:palette
+        content_info: none
+        tap_action:
+          action: call-service
+          service: light.turn_on
+          target:
+            entity_id: light.gyver_lamp
+          data:
+            effect: Цвет
+      - type: entity
+        entity: light.gyver_lamp
+        icon: mdi:weather-night
+        content_info: none
+        tap_action:
+          action: call-service
+          service: light.turn_on
+          target:
+            entity_id: light.gyver_lamp
+          data:
+            effect: Звездопад

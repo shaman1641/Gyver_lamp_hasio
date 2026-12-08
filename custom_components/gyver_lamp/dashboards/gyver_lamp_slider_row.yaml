@@ -1,0 +1,23 @@
+# Требует: HACS → slider-entity-row (https://github.com/thomasloven/lovelace-slider-entity-row)
+type: entities
+title: 🌙 Ночник
+show_header_toggle: false
+entities:
+  - type: custom:slider-entity-row
+    entity: light.gyver_lamp
+    name: Яркость
+    icon: mdi:brightness-5
+  - type: custom:slider-entity-row
+    entity: number.gyver_lamp_speed
+    name: Скорость
+    icon: mdi:speedometer
+    full_row: true
+  - type: custom:slider-entity-row
+    entity: number.gyver_lamp_scale
+    name: Масштаб
+    icon: mdi:tune-vertical
+    full_row: true
+  - type: divider
+  - entity: light.gyver_lamp
+    name: Эффект
+    secondary_info: last-changed
